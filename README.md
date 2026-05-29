@@ -73,13 +73,21 @@ src/
 └── proxy.ts              # antigo middleware.ts (renomeado no Next 16)
 ```
 
-## Próximas fases
+## Status das fases
 
-Veja a seção 7 de `analise-curriculo.md`. Em ordem:
+Detalhes completos na seção 7 de `../analise-curriculo.md`.
 
-1. ✅ Base (auth, layout, infra) — **esta fase**
-2. ⏳ Upload de PDF/DOCX + listagem (RF-02, RF-03, RF-04)
-3. ⏳ Análise por IA (RF-05) + edição manual (RF-13)
-4. ⏳ Vagas + matching (RF-06, RF-07)
-5. ⏳ Kanban do pipeline (RF-08, RF-09)
-6. ⏳ Tags (RF-12), dashboard (RF-11), gerenciamento de usuários (RF-10), e-mails (RF-14)
+- ✅ **Fase 1 — Base** (auth, proxy, layout, dashboard, seed:admin)
+- ✅ **Fase 2 — Upload + análise por IA** (RF-02 upload em lote PDF/DOCX, RF-03 listagem com filtros, RF-04 detalhe com preview PDF, RF-05 Gemini + Groq fallback)
+- ✅ **Fase 3 — Vagas e matching** (RF-06 CRUD de vagas com chips de skills, RF-07 ranking IA com score 0–100, seed:jobs com 5 vagas variadas)
+- ✅ **Fase 4 — Pipeline Kanban** (RF-08 drag & drop em 6 colunas com a11y, RF-09 timeline de eventos + notas)
+- 🚧 **Fase 5 — Polimento** (em andamento)
+  - ✅ Dashboard de uso da IA `/settings/ai-usage` (cotas Gemini + Groq, RPM, breakdown)
+  - ✅ `/settings` como menu de subseções
+  - ✅ Schema Zod tolerante a `null` + UI de erro amigável
+  - ⏳ RF-10 Gerenciamento de usuários (admin convidar via magic link)
+  - ⏳ RF-11 Dashboard inicial com métricas (recharts)
+  - ⏳ RF-12 Tags personalizadas com autocomplete
+  - ⏳ RF-13 Edição manual da análise da IA
+  - ⏳ RF-14 Notificações por e-mail (Resend + React Email)
+  - ⏳ LGPD — retenção via `pg_cron` + exportação JSON
